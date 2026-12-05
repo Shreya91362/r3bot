@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot name="my_3dof">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry>
+        <cylinder radius="0.12" length="0.10"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <link name="upper_arm">
+    <visual>
+      <origin xyz="0.15 0 0"/>
+      <geometry>
+        <box size="0.30 0.05 0.05"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="base_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_mount"/>
+    <origin xyz="0 0 0.10"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+  </joint>
+  <link name="shoulder_mount">
+   <visual>
+    <geometry>
+      <sphere radius="0.04"/>
+    </geometry>
+   </visual>
+  </link>
+
+  <joint name="shoulder_pitch" type="revolute">
+    <parent link="shoulder_mount"/>
+    <child link="upper_arm"/>
+    <origin xyz="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+
+  <link name="forearm">
+    <visual>
+      <origin xyz="0.125 0 0"/>
+      <geometry>
+        <box size="0.25 0.04 0.04"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="elbow_pitch" type="revolute">
+    <parent link="upper_arm"/>
+    <child link="forearm"/>
+    <origin xyz="0.30 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+</robot>
